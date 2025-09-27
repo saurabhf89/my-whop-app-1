@@ -10,11 +10,17 @@ import express from "express";
 import dotenv from "dotenv";
 import webhookRouter from "./webhooks";
 import eventsRouter from "./events";
+import cors from "cors";
 
 dotenv.config();
 
 const app = express();
 const PORT = Number(process.env.PORT || 3000);
+
+// Allow CORS for local testing
+app.use(cors({
+  origin: "http://localhost:60195"  // allow your test page origin
+}));
 
 // Request logger for easy debugging
 app.use((req, res, next) => {
